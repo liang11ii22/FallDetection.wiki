@@ -1,4 +1,4 @@
-# **Fall Detection's documentation!**
+# **Fall Detection's documentation**
 
 
 ## **Background**
