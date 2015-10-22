@@ -1,6 +1,4 @@
-# **Welcome to the Fall Detection's documentation!**
-This page covers Fall Detection's usages.
-
+# **Fall Detection's documentation!**
 
 
 ## **Background**
@@ -13,13 +11,4 @@ Fall Detection is a wearable modular architecture using 3-axis accelerometer,tog
 ##**Why Fall Detection Exists**
 The purpose of this project is to provide information that helps determine if a person has suffered an accident (if the person has fallen).The information could be extremely useful to the medical stuffs,firemen,and injured elderly people.
 
-## **Fall Detection**
-The fall detection is used to monitor the elderly for possible falls, so that they get timely help at all times. It is used to detect and alert the caretakers around the area in which the fall occurred. All the devices are in-built with sensors like accelerometer and gyroscope; these can also be used as angle monitors.
-
-## **Location Tracking**
-
-
-
-## **Communication**
-SMS Communication is maintained between the personal caretaker or the family member and the elderly that contains the fall location. The received message contains emergency alert. Thus, when a caretaker or family member gets an alert message, he or she can find the location with the help of Google maps. 
 
