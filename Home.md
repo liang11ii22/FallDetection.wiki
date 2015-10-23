@@ -8,7 +8,7 @@ With the advancement of wireless communications, the world has become smarter an
 ## **What is Fall Detection?**
 Fall Detection is a wearable modular architecture using 3-axis accelerometer,together with an Android application.Which can be used in human fall detection.More specifically,Fall Detection is a device that response quickly and accurately to elderly people's falling to alert their family and local medical facilities.
 
-##**Why Fall Detection exists**
+##**Why Fall Detection exists?**
 The purpose of this project is to provide information that helps determine if a person has suffered an accident (if the person has fallen).The information could be extremely useful to the medical stuffs,firemen,and injured elderly people.
 
 
