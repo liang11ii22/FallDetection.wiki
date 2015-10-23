@@ -12,3 +12,4 @@ Fall Detection is a wearable modular architecture using 3-axis accelerometer,tog
 The purpose of this project is to provide information that helps determine if a person has suffered an accident (if the person has fallen).The information could be extremely useful to the medical stuffs,firemen,and injured elderly people.
 
 
+
