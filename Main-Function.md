@@ -10,3 +10,4 @@ Android.Location are used to automatically identify and track the location of us
 SMS Communication is maintained between the personal caretaker or the family member and the elderly that contains the fall location. The received message contains emergency alert. Thus, when a caretaker or family member gets an alert message, he or she can find the location with the help of Google maps. 
 
 ### **Bluetooth Communication**
+The Arduino BT part is a microcontroller board originally was based on the duinotech BT board v2.0. It supports wireless serial communication over bluetooth between Arduino part and smartphone.
