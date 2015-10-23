@@ -6,6 +6,7 @@ The fall detection is used to monitor the elderly for possible falls, so that th
 ### **Location Tracking**
 Android.Location are used to automatically identify and track the location of users in real time, usually within a building or other contained area. 
 
-
-### **Communication**
+### **Alarming**
 SMS Communication is maintained between the personal caretaker or the family member and the elderly that contains the fall location. The received message contains emergency alert. Thus, when a caretaker or family member gets an alert message, he or she can find the location with the help of Google maps. 
+
+### **Bluetooth Communication**
