@@ -1,17 +1,17 @@
 ## **Main Function**
 
-**Fall Detection**
+* **Fall Detection**
 
 The fall detection is used to monitor the elderly for possible falls, so that they get timely help at all times. It is used to detect and alert the caretakers around the area in which the fall occurred. All the devices are in-built with sensors like accelerometer and gyroscope; these can also be used as angle monitors.
 
- **Location Tracking**
+ * **Location Tracking**
 
 Android.Location are used to automatically identify and track the location of users in real time, usually within a building or other contained area. 
 
-**Alarming**
+* **Alarming**
 
 SMS Communication is maintained between the personal caretaker or the family member and the elderly that contains the fall location. The received message contains emergency alert. Thus, when a caretaker or family member gets an alert message, he or she can find the location with the help of Google maps. 
 
- **Bluetooth Communication**
+ * **Bluetooth Communication**
 
 The Arduino BT part is a microcontroller board originally was based on the duinotech BT board v2.0. It supports wireless serial communication over bluetooth between Arduino part and smartphone.
