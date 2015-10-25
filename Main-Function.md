@@ -6,7 +6,7 @@ The fall detection is used to monitor the elderly for possible falls, so that th
 
  * **Location Tracking**
 
-Android.Location are used to automatically identify and track the location of users in real time, usually within a building or other contained area. 
+The Location module is base on google map API. It is used to automatically identify and track the location of users in real time, usually within a building or other contained area. 
 
 * **Alarming**
 
