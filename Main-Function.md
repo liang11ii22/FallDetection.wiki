@@ -8,6 +8,39 @@ The fall detection is used to monitor the elderly for possible falls, so that th
 
 The Location module is base on google map API. It is used to automatically identify and track the location of users in real time, usually within a building or other contained area. When the old get lost or something, they could find their current location which is marked on google map.
 
+>  
+>      /**
+>      * Button to get current Location. This demonstrates how to get the current Location as required
+>      * without needing to register a LocationListener.
+>      */
+>     public void showMyLocation(View view) {
+>         if (mGoogleApiClient.isConnected()) {
+>             String msg = "Location = "
+>                     + LocationServices.FusedLocationApi.getLastLocation(mGoogleApiClient);
+
+>             }else{
+>             Toast.makeText(getApplicationContext(), "no gps", Toast.LENGTH_SHORT).show();
+>         }
+>     }
+
+>     @Override
+>     public void onLocationChanged(Location location) {
+>         PendingResult<PlaceLikelihoodBuffer> result = Places.PlaceDetectionApi
+>                 .getCurrentPlace(mGoogleApiClient, null);
+
+>         result.setResultCallback(new ResultCallback<PlaceLikelihoodBuffer>() {
+>             @Override
+>             public void onResult(PlaceLikelihoodBuffer likelyPlaces) {
+>                 for (PlaceLikelihood placeLikelihood : likelyPlaces) {
+>                     if(placeLikelihood.getLikelihood() > tmp){
+>                         data.store(placeLikelihood.getPlace().getName().toString());
+>                         tmp = placeLikelihood.getLikelihood();
+>                     }
+>                 }
+>                 likelyPlaces.release();
+
+>             }
+
 * **Alarming**
 
 This module provide SMS for maintaining communication between the personal caretaker or the family member and the elderly. The received message contains emergency alert, personal information (e.g. name, age, gender) and current location. Thus, when a caretaker or family member gets an alert message, he or she can find the location as soon as possible. 
