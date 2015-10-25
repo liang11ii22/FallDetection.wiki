@@ -1,5 +1,5 @@
 ## **Template**
-This simple sample shows the fall detection collects the angular parameter and the acceleration from gyroscope and accelerometer.
+This simple sample shows that Fall Detection collects the angular parameter and the acceleration from gyroscope and accelerometer.
 > 
 >             if ((now - lastDisplay) >= DISPLAY_INTERVAL) {
 >             lastDisplay = now;
