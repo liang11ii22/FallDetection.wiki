@@ -2,7 +2,7 @@
 
 * **Fall Detection**
 
-The fall detection is used to monitor the elderly for possible falls, so that they get timely help at all times. It is used to detect and alert the caretakers around the area in which the fall occurred. All the devices are in-built with sensors like accelerometer and gyroscope; these can also be used as angle monitors.
+The fall detection is used to monitor the elderly for possible falls, so that they get timely help at all times. It is used to detect and alert the caretakers around the area in which the fall occurred. Users shall input emergency phone number and personal information. All the devices are in-built with sensors like accelerometer and gyroscope; these can also be used as angle monitors.
 
  * **Location Tracking**
 
