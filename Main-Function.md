@@ -12,6 +12,36 @@ The Location module is base on google map API. It is used to automatically ident
 
 This module provide SMS for maintaining communication between the personal caretaker or the family member and the elderly. The received message contains emergency alert, personal information (e.g. name, age, gender) and current location. Thus, when a caretaker or family member gets an alert message, he or she can find the location as soon as possible. 
 
+>        
+>          // Initialize the buffer for outgoing messages
+>         mOutStringBuffer = new StringBuffer("");
+>     }
+
+>     /**
+>      * Makes this device discoverable.
+>      */
+>     private void ensureDiscoverable() {
+>         if (mBluetoothAdapter.getScanMode() !=
+>                 BluetoothAdapter.SCAN_MODE_CONNECTABLE_DISCOVERABLE) {
+>             Intent discoverableIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE);
+>             discoverableIntent.putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 300);
+>             startActivity(discoverableIntent);
+>         }
+>     }
+
+>     /**
+>      * Sends a message.
+>      *
+>      * @param message A string of text to send.
+>      */
+>     private void sendMessage(String message) {
+>         // Check that we're actually connected before trying anything
+>         if (mService.getState() != BluetoothArduinoService.STATE_CONNECTED) {
+>             Toast.makeText(getActivity(), R.string.not_connected, Toast.LENGTH_SHORT).show();
+>             return;
+>         }
+
+
  * **Bluetooth Communication**
 
 The Arduino BT part is a microcontroller board originally was based on the duinotech BT board v2.0. It supports wireless serial communication over bluetooth between Arduino part and smartphone.
