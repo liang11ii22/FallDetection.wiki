@@ -2,7 +2,7 @@
 
 * **Fall Detection**
 
-The fall detection is used to monitor the elderly for possible falls, so that they get timely help at all times. It is used to detect and alert the caretakers around the area in which the fall occurred. Users shall input emergency phone number and personal information, and then click button to monitor. When a fall happens, the app will receive a message of "#111#" via Bluetooth sent by sensor-integrated arduino which includes accelerometer and gyroscope that can be used as angle and position monitors and send a alarm message to emergency phone. After that, the app will raise an alarm calling people's attention and forward to a interface with a 60 sec countdown click. If user click cancel button, the app will send a message of "everything is fine" to the phone.
+The fall detection is used to monitor the elderly for possible falls, so that they get timely help at all times. It is used to detect and alert the caretakers around the area in which the fall occurred. Users shall input emergency phone number and personal information, and then click button to monitor. When a fall happens, the app will receive a message of "!@#$" via Bluetooth sent by sensor-integrated arduino which includes accelerometer and gyroscope that can be used as angle and position monitors and send a alarm message to emergency phone. After that, the app will raise an alarm calling people's attention and forward to a interface with a 60 sec countdown click. If user click cancel button, the app will send a message of "everything is fine" to the phone.
 
  * **Location Tracking**
 
