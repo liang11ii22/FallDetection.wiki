@@ -14,6 +14,7 @@ https://github.com/liang11ii22/FallDetection/blob/master/Arduino/FallDetectionAr
 
 What above is the core part of the algorithm.
 Principle:
+
 1.  Six motion status  signals would be captured first from the 9 DOF IMU sensor: Acceleration on axis X, Y, Z; Angular rate on axsis X, Y, Z. The functions convert the electricity value into readable phisical one with the unit of g (9.8 m^2/s) and °/s (degree/s).
 
 2.  Parameters, LFT(Lower fall threshold) and UFT(Upper fall threshold), are determined according to exsisting research and our experiment. It defines the range of a (acceleration) and ɷ (angular rate) in activities of daily living (ADL) such as stand,sit,run,lie and walk.  
