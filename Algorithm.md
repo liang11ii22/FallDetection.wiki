@@ -50,6 +50,6 @@ Principle:
 
 3.  The module of acceleration ( Acc=√ ((Ax^2）+（Ay^2)+(Az^2)) ) is calculated in the current time. If the value is below UFT_Acc, then it is judged as a ADL the processing would go to the next time point and do the same loop; if the accelration is over UFT_Acc, angular rate ( ɷ=√((ɷx^2)+(ɷy^2)+(ɷz^2)) ) is calculated for further judgement. Only if both two values are over UFTs respectively, the system would take it as a happening fall. Then the basic current body gestures (forward fall, side fall or back fall) are calculated with the sensor's gesture value (yaw, pitch and roll).
 
-4.  Once a fall is detected. A certain code, which indicates the fall and fall position, is transmitted to the Fall Detection App on mobile phone through Arduino board and bluetooth module. The fall alarm (a real alarm which makes loud noise) would be triggered on the phone and send messages to medical help and relatives. The contact information should be stored in the App in advance.
+4.  Once a fall is detected. A certain code, which indicates the fall and fall posture, is transmitted to the Fall Detection App on mobile phone through Arduino board and bluetooth module. The fall alarm (a real alarm which makes loud noise) would be triggered on the phone and send messages to medical help and relatives. The contact information should be stored in the App in advance.
 
 5.  In case there is a false detection or the situation is not so emergent, the alarm on mobile could be cancelled manually with a tap on the screen.
