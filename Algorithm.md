@@ -10,5 +10,9 @@
 >           
 >         }
 
-What above is the core part of the algorithm.The principle of this is that we sum up the acceleration and angular acceleration in x,y and z axis,if they both greater than the threshold value,then alarm.
+What above is the core part of the algorithm.
+Principle:
+Acc=√ ((Ax^2）+（Ay^2)+(Az^2)),WhereAx,Ay and Az is the acceleration (g) in the x, y, z axes,respectively.
+ɷ=√((ɷx^2)+(ɷy^2)+(ɷz^2)),Whereɷx,ɷy and ɷz is the acceleration (g) in the x, y, z axes, respectively.
+We determine the LFT(Lower fall threshold) and UFT(Upper fall threshold) for both the acceleration and angular velocity based on the collected data.Secondly, we calculate the acceleration vector and compare it to the LFT. Finally, at the instant when the acceleration vector falls below the LFT threshold, we compare the next 0.5s of data to the UFT for both the acceleration and angular velocity vector. The 0.5s is assumed to be the fall duration. If both the acceleration vector and the angular velocity vector are above the UFT, then fall is detected.   
 The threshold value was calculated after many times experiment including 5 postures:stand,sit,run,lie and walk.
