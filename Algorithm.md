@@ -1,16 +1,45 @@
 https://github.com/liang11ii22/FallDetection/blob/master/Arduino/FallDetectionArduino/FallDetectionArduino.ino
 
->         
+>  
 >         }
 >         
 >         acceler = sqrt( sq(imu->getAccel().x()) + sq(imu->getAccel().y()) + sq(imu->getAccel().z())) - gravity;
->         gyrosco = sqrt( sq(imu->getGyro().x() * RTMATH_RAD_TO_DEGREE) + sq(imu->getGyro().y() * RTMATH_RAD_TO_DEGREE) + sq(imu->getGyro().z()) * RTMATH_RAD_TO_DEGREE);
+>         gyrosco = sqrt( sq(imu->getGyro().x() * RTMATH_RAD_TO_DEGREE) + sq(imu->getGyro().y() *     RTMATH_RAD_TO_DEGREE) + sq(imu->getGyro().z()) * RTMATH_RAD_TO_DEGREE);
 >         
 >         if ((acceler >= acceFT) && (gyrosco >= gyroFT)){
->           mySerial.println("#111#");
->           
->           
+>           alarmFlag = true;
 >         }
+>                 
+>         if ((now - lastDisplay) >= DISPLAY_INTERVAL) {
+>             lastDisplay = now;
+>             
+>             if (alarmFlag == true){
+>               mySerial.println("#111#");
+>               delay(500);
+>               
+>               for (int j = 0; j<50; j ++){
+>                 whatPose = whatPose + fusion.getFusionPose().y() * RTMATH_RAD_TO_DEGREE;
+> 
+>               //                mySerial.print("Pose Value: ");
+>               //                mySerial.println(whatPose);
+>               }
+>               whatPose = whatPose / 50;
+>              //              mySerial.print("Pose Value Final: ");
+>              //              mySerial.println(whatPose);
+>               
+>               if ( -50 < whatPose && whatPose< 60 ){
+>                 mySerial.println("#000#");
+>               }
+>               else if ( -90 <= whatPose && whatPose <= -50 ){
+>                 mySerial.println("#001#");
+>               }
+>               else if ( 60 <= whatPose && whatPose <= 90 ){         
+>                mySerial.println("#010#");
+>              }
+>              mySerial.println("");
+>              whatPose = 0.0;
+>              alarmFlag = false;
+>             }
 
 What above is the core part of the algorithm.
 Principle:
