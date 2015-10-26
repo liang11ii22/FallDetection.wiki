@@ -4,4 +4,4 @@
 
 * **Portability**-The hardware of Fall Detection includes a wearable Arduino device and an android smartphone or tablet which is very convenient to carry with.
 
-* **Constantly reception and handling of data.**
+* **Real-time**-Constantly reception and handling of data.
