@@ -45,35 +45,90 @@ The Location module is base on google map API. It is used to automatically ident
 
 This module provide SMS for maintaining communication between the personal caretaker or the family member and the elderly. The received message contains emergency alert, personal information (e.g. name, age, gender) and current location. Thus, when a caretaker or family member gets an alert message, he or she can find the location as soon as possible. 
 
->        
->          // Initialize the buffer for outgoing messages
->         mOutStringBuffer = new StringBuffer("");
->     }
-
->     /**
->      * Makes this device discoverable.
+>         
+>             /**
+>      * The Handler that gets information back from the BluetoothArduinoService
 >      */
->     private void ensureDiscoverable() {
->         if (mBluetoothAdapter.getScanMode() !=
->                 BluetoothAdapter.SCAN_MODE_CONNECTABLE_DISCOVERABLE) {
->             Intent discoverableIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE);
->             discoverableIntent.putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 300);
->             startActivity(discoverableIntent);
->         }
->     }
+>     private final Handler mHandler = new Handler() {
+>         @Override
+>         public void handleMessage(Message msg) {
+>             FragmentActivity activity = getActivity();
+>             switch (msg.what) {
+>                 case Constants.MESSAGE_STATE_CHANGE:
+>                     switch (msg.arg1) {
+>                         case BluetoothArduinoService.STATE_CONNECTED:
+>                             setStatus(getString(R.string.title_connected_to, mConnectedDeviceName));
+>                             mConversationArrayAdapter.clear();
+>                             break;
+>                         case BluetoothArduinoService.STATE_CONNECTING:
+>                             setStatus(R.string.title_connecting);
+>                             break;
+>                         case BluetoothArduinoService.STATE_LISTEN:
+>                         case BluetoothArduinoService.STATE_NONE:
+>                             setStatus(R.string.title_not_connected);
+>                             break;
+>                     }
+>                     break;
+>                 case Constants.MESSAGE_WRITE:
+>                     byte[] writeBuf = (byte[]) msg.obj;
+>                     // construct a string from the buffer
+>                     String writeMessage = new String(writeBuf);
+>                     mConversationArrayAdapter.add("Android:  " + writeMessage);
+>                     break;
+>                 case Constants.MESSAGE_READ:
+>                     String readBuf = (String) msg.obj;
+>                     // construct a string from the valid bytes in the buffer
+> 
+>                     //String readMessage = new String(readBuf, 0, msg.arg1);
 
->     /**
->      * Sends a message.
->      *
->      * @param message A string of text to send.
->      */
->     private void sendMessage(String message) {
->         // Check that we're actually connected before trying anything
->         if (mService.getState() != BluetoothArduinoService.STATE_CONNECTED) {
->             Toast.makeText(getActivity(), R.string.not_connected, Toast.LENGTH_SHORT).show();
->             return;
->         }
+>                     mConversationArrayAdapter.add(mConnectedDeviceName + ":  " + readBuf);
 
+>                     if(readBuf.equals("#111#")){
+>                         DataStoreUtils info = new DataStoreUtils(getActivity());
+>                         LocationStorUtils location = new LocationStorUtils(getActivity());
+
+>                         String phone_number = info.getPhone();
+> 					    List<String> content = info.getAll();
+> 					    StringBuffer sms_content = new StringBuffer("HELP:"+"\n");
+>                         sms_content.append("Name Age Height Weight Sex"+"\n");
+> 					    for (int i = 0; i < content.size(); i++) {
+> 						    sms_content.append(content.get(i)).append(" ");
+> 					    }
+>                         sms_content.append("Location:" + location.getAddress());
+> 					    SmsManager smsManager = SmsManager.getDefault();
+> 					    if (sms_content.length() > 70) {
+> 							List<String> contents = smsManager.divideMessage(sms_content.toString());
+> 							for (String sms : contents) {
+> 								smsManager.sendTextMessage(phone_number, null, sms, null, null);
+> 							}
+> 					    } else {
+> 							smsManager.sendTextMessage(phone_number, null, sms_content.toString(), null, null);
+> 					    }
+>                         Intent intent = new Intent(getActivity().getApplicationContext(), AlarmActivity.class);
+>                         startActivity(intent);
+>                     }
+>                     break;
+>                 case Constants.MESSAGE_READ_RAW:
+>                         byte[] rawMessage = (byte[]) msg.obj;
+>                     mConversationArrayAdapter.add(mConnectedDeviceName + ":  " + rawMessage);
+>                     break;
+>                 case Constants.MESSAGE_DEVICE_NAME:
+>                     // save the connected device's name
+>                     mConnectedDeviceName = msg.getData().getString(Constants.DEVICE_NAME);
+>                     if (null != activity) {
+>                         Toast.makeText(activity, "Connected to "
+>                                 + mConnectedDeviceName, Toast.LENGTH_SHORT).show();
+>                     }
+>                     break;
+>                 case Constants.MESSAGE_TOAST:
+>                     if (null != activity) {
+>                         Toast.makeText(activity, msg.getData().getString(Constants.TOAST),
+>                                 Toast.LENGTH_SHORT).show();
+>                     }
+>                     break;
+>             }
+>         }
+>     };
 
  * **Bluetooth Communication**
 
